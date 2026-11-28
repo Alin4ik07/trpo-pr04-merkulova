@@ -32,12 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // 2. ОБРАБОТКА GET-ПАРАМЕТРА (Фильтрация таблицы)
-$employees = loadEmployees(__DIR__ . '/../data/employees.csv');
+$employees = loadEmployees(__DIR__ . '/../dataset/employees.csv');
 $filterDepartment = trim($_GET['department'] ?? '');
 
 if ($filterDepartment !== '') {
     $employees = array_filter($employees, function($emp) use ($filterDepartment) {
-        return mb_strtolower($emp['department']) === mb_strtolower($filterDepartment);
+        return $emp['department'] === $filterDepartment;
     });
 }
 ?>
@@ -47,7 +47,16 @@ if ($filterDepartment !== '') {
 <head>
     <meta charset="UTF-8">
     <title>Управление сотрудниками</title>
-    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+        section { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border: 1px solid #dee2e6; }
+        label { display: block; margin-bottom: 1rem; font-weight: 500; }
+        input, select { display: block; width: 100%; max-width: 400px; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #ced4da; border-radius: 4px; }
+        button { background: #0d6efd; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: #fff; }
+        th, td { padding: 0.75rem; border: 1px solid #dee2e6; text-align: left; }
+        th { background: #e9ecef; }
+    </style>
 </head>
 <body>
     <main class="container">
